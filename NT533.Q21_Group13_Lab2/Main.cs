@@ -2,6 +2,9 @@
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau1;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau2;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau3;
+using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau4;
+using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau5;
+using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau6;
 using NT533.Q21_Group13_Lab2.Compute;
 using NT533.Q21_Group13_Lab2.Identify;
 using System;
@@ -85,6 +88,48 @@ namespace NT533.Q21_Group13_Lab2
 
                 // Sau khi đóng RouterForm, nếu có cập nhật token mới thì gán lại cho Main (tùy chọn)
                 // _token = frmRouter.GetUpdatedToken(); 
+            }
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            // Kiểm tra nếu chưa có Token (người dùng chưa nhấn nút "Lấy Token")
+            if (string.IsNullOrEmpty(_token))
+            {
+                MessageBox.Show("Vui lòng nhấn 'Lấy Token' trước khi thực hiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Khởi tạo InstanceDashboard và truyền 3 tham số: token, username, password
+            InstanceDashboard frmInstance = new InstanceDashboard(_token, _username, _password);
+            frmInstance.ShowDialog();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(_token))
+            {
+                MessageBox.Show("Vui lòng nhấn 'Lấy Token' trước khi thực hiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (var frm = new Cau5Dashboard(_token, _username, _password))
+            {
+                frm.ShowDialog();
+            }
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(_token))
+            {
+                MessageBox.Show("Vui lòng nhấn 'Lấy Token' trước khi thực hiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (var frm = new Cau6Dashboard(_token, _username, _password))
+            {
+                frm.ShowDialog();
             }
         }
     }

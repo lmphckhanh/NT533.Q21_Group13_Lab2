@@ -57,7 +57,7 @@ namespace NT533.Q21_Group13_Lab2.Network
         }
 
         // 2. Tạo Router mới
-        public async Task<(bool success, string message, string content, string newToken)> PostRouterAsync(string token, string username, string password, string name, bool adminStateUp, string networkId)
+public async Task<(bool success, string message, string content, string newToken)> PostRouterAsync(string token, string username, string password, string name, bool adminStateUp, string networkId)
         {
             string currentToken = token;
             var body = new
@@ -87,6 +87,33 @@ namespace NT533.Q21_Group13_Lab2.Network
                 return (response.IsSuccessStatusCode, response.ReasonPhrase, content, currentToken);
             }
             return (false, "Retry tạo Router thất bại", "", currentToken);
+        }
+
+        // 2b. Thêm interface cho Router
+        public async Task<(bool success, string message, string content, string newToken)> AddRouterInterfaceAsync(
+            string token, string username, string password, string routerId, string subnetId)
+        {
+            string currentToken = token;
+            string url = $"{URL}/{routerId}/add_router_interface";
+            var body = new { subnet_id = subnetId };
+            string json = JsonConvert.SerializeObject(body);
+
+            for (int i = 0; i < 3; i++)
+            {
+                var response = await http.PutAsync(url, json, currentToken);
+
+                if (response.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    var tokenRes = await new TokenService().GetTokenAsync(username, password);
+                    if (tokenRes.Item1) { currentToken = tokenRes.Item2; continue; }
+                    return (false, "Lỗi xác thực", "", currentToken);
+                }
+
+                string content = await response.Content.ReadAsStringAsync();
+                return (response.IsSuccessStatusCode, response.ReasonPhrase, content, currentToken);
+            }
+
+            return (false, "Retry thêm interface Router thất bại", "", currentToken);
         }
 
         // 3. Xóa Router (Hỗ trợ xóa hàng loạt)

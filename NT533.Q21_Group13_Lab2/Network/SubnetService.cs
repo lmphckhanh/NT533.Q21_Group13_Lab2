@@ -27,7 +27,7 @@ namespace NT533.Q21_Group13_Lab2.Network
             public string name { get; set; }
             public string gateway_ip { get; set; }
             public string cidr { get; set; }
-            public int ip_version { get; set; } // OpenStack thường dùng kiểu int (4 hoặc 6)
+            public int ip_version { get; set; } 
             public string network_id { get; set; }
         }
 
