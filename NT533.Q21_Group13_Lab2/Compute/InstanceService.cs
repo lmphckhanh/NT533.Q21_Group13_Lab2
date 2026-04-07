@@ -4,6 +4,7 @@ using NT533.Q21_Group13_Lab2.Identify;
 using System;
 using System.Collections.Generic;
 using System.Net;
+using System.Runtime;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -23,24 +24,40 @@ namespace NT533.Q21_Group13_Lab2.Compute
 
         public class Server
         {
+            [JsonProperty("id")]
             public string id { get; set; }
+            
             public string name { get; set; }
             public string status { get; set; }
+            [JsonProperty("image_id")]
             public string image { get; set; }
+            [JsonProperty("flavor_id")]
             public string flavor { get; set; }
             public string user_id { get; set; }
             public string tenant_id { get; set; }
             public string created { get; set; }
             public string updated { get; set; }
             public Dictionary<string, object> metadata { get; set; }
-            public Dictionary<string, object> addresses { get; set; }
+            public Dictionary<string, List<IPInfo>> addresses { get; set; }
             [JsonProperty("key_name")]
             public string key_name { get; set; }
 
             public Server()
             {
                 metadata = new Dictionary<string, object>();
-                addresses = new Dictionary<string, object>();
+                addresses = new Dictionary<string, List<IPInfo>>();
+            }
+
+            public class IPInfo
+            {
+                public int version { get; set; }
+                public string addr { get; set; }
+
+                [Newtonsoft.Json.JsonProperty("OS-EXT-IPS:type")]
+                public string type { get; set; }
+
+                [Newtonsoft.Json.JsonProperty("OS-EXT-IPS-MAC:mac_addr")]
+                public string mac_addr { get; set; }
             }
         }
 

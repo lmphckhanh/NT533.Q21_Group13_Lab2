@@ -10,10 +10,11 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using static NT533.Q21_Group13_Lab2.Network.NetworkService;
-using static NT533.Q21._1_Lab2.Network.LoadBalancerService;
+using Newtonsoft.Json.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 
-namespace NT533.Q21._1_Lab2.Network
+namespace NT533.Q21_Group13_Lab2.Network
 {
     internal class LoadBalancerService
     {
@@ -153,206 +154,211 @@ namespace NT533.Q21._1_Lab2.Network
             return (false, "Retry thất bại sau 5 lần", currentToken);
         }
 
-        public async Task<(bool, string)> DeleteLoadBalancerAsync(string token, string[] loadbalancerids)
-        {
-            var lbService = new LoadBalancerService();
+        //public async Task<(bool, string)> DeleteLoadBalancerAsync(string token, string[] loadbalancerids)
+        //{
+        //    var lbService = new LoadBalancerService();
 
-            foreach (var lbId in loadbalancerids)
-            {
-                // =====================
-                // 1. GET LB DETAIL
-                // =====================
-                var lbRes = await lbService.GetLoadBalancerAsync(token, lbId);
-                if (!lbRes.Item1)
-                    return lbRes;
+        //    foreach (var lbId in loadbalancerids)
+        //    {
+        //        // =====================
+        //        // 1. GET LB DETAIL
+        //        // =====================
+        //        var lbRes = await lbService.GetLoadBalancerAsync(token, lbId);
+        //        if (!lbRes.Item1)
+        //            return lbRes;
 
-                dynamic lbData = JsonConvert.DeserializeObject(lbRes.Item2);
+        //        dynamic lbData = JsonConvert.DeserializeObject(lbRes.Item2);
 
-                // =====================
-                // 2. DELETE ALL POOLS (MEMBERS + MONITOR)
-                // =====================
-                if (lbData.loadbalancer.pools != null)
-                {
-                    foreach (var pool in lbData.loadbalancer.pools)
-                    {
-                        string poolId = pool.id;
+        //        // =====================
+        //        // 2. DELETE ALL POOLS (MEMBERS + MONITOR)
+        //        // =====================
+        //        if (lbData.loadbalancer.pools != null)
+        //        {
+        //            foreach (var pool in lbData.loadbalancer.pools)
+        //            {
+        //                string poolId = pool.id;
 
-                        // ---- GET POOL DETAIL ----
-                        var resPool = await http.GetAsync(
-                            $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/pools/{poolId}",
-                            token);
+        //                // ---- GET POOL DETAIL ----
+        //                var resPool = await http.GetAsync(
+        //                    $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/pools/{poolId}",
+        //                    token);
 
-                        if (!resPool.IsSuccessStatusCode)
-                            return (false, await resPool.Content.ReadAsStringAsync());
+        //                if (!resPool.IsSuccessStatusCode)
+        //                    return (false, await resPool.Content.ReadAsStringAsync());
 
-                        dynamic poolData = JsonConvert.DeserializeObject(await resPool.Content.ReadAsStringAsync());
+        //                dynamic poolData = JsonConvert.DeserializeObject(await resPool.Content.ReadAsStringAsync());
 
-                        // ---- DELETE MEMBERS ----
-                        if (poolData.pool.members != null)
-                        {
-                            foreach (var mem in poolData.pool.members)
-                            {
-                                string memId = mem.id;
+        //                // ---- DELETE MEMBERS ----
+        //                if (poolData.pool.members != null)
+        //                {
+        //                    foreach (var mem in poolData.pool.members)
+        //                    {
+        //                        string memId = mem.id;
 
-                                await http.DeleteAsync(
-                                    $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/pools/{poolId}/members/{memId}",
-                                    token);
-                            }
+        //                        await http.DeleteAsync(
+        //                            $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/pools/{poolId}/members/{memId}",
+        //                            token);
+        //                    }
 
-                            var waitMem = await WaitForActive(lbId);
-                            if (!waitMem.Item1) return waitMem;
-                        }
+        //                    var waitMem = await WaitForActive(lbId);
+        //                    if (!waitMem.Item1) return waitMem;
+        //                }
 
-                        // ---- DELETE MONITOR ----
-                        if (poolData.pool.healthmonitor_id != null)
-                        {
-                            await http.DeleteAsync(
-                                $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/healthmonitors/{poolData.pool.healthmonitor_id}",
-                                token);
+        //                // ---- DELETE MONITOR ----
+        //                if (poolData.pool.healthmonitor_id != null)
+        //                {
+        //                    await http.DeleteAsync(
+        //                        $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/healthmonitors/{poolData.pool.healthmonitor_id}",
+        //                        token);
 
-                            var waitMon = await WaitForActive(lbId);
-                            if (!waitMon.Item1) return waitMon;
-                        }
+        //                    var waitMon = await WaitForActive(lbId);
+        //                    if (!waitMon.Item1) return waitMon;
+        //                }
 
-                        // ---- DELETE POOL ----
-                        await http.DeleteAsync(
-                            $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/pools/{poolId}",
-                            token);
+        //                // ---- DELETE POOL ----
+        //                await http.DeleteAsync(
+        //                    $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/pools/{poolId}",
+        //                    token);
 
-                        var waitPool = await WaitForActive(lbId);
-                        if (!waitPool.Item1) return waitPool;
-                    }
-                }
+        //                var waitPool = await WaitForActive(lbId);
+        //                if (!waitPool.Item1) return waitPool;
+        //            }
+        //        }
 
-                // =====================
-                // 3. DELETE LISTENERS
-                // =====================
-                if (lbData.loadbalancer.listeners != null)
-                {
-                    foreach (var listener in lbData.loadbalancer.listeners)
-                    {
-                        string listenerId = listener.id;
+        //        // =====================
+        //        // 3. DELETE LISTENERS
+        //        // =====================
+        //        if (lbData.loadbalancer.listeners != null)
+        //        {
+        //            foreach (var listener in lbData.loadbalancer.listeners)
+        //            {
+        //                string listenerId = listener.id;
 
-                        await http.DeleteAsync(
-                            $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/listeners/{listenerId}",
-                            token);
+        //                await http.DeleteAsync(
+        //                    $"https://cloud-loadbalancer.uitiot.vn/v2/lbaas/listeners/{listenerId}",
+        //                    token);
 
-                        var waitLis = await WaitForActive(lbId);
-                        if (!waitLis.Item1) return waitLis;
-                    }
-                }
+        //                var waitLis = await WaitForActive(lbId);
+        //                if (!waitLis.Item1) return waitLis;
+        //            }
+        //        }
 
-                // =====================
-                // 4. DELETE LOADBALANCER
-                // =====================
-                int maxRetry = 10;
-                int delay = 2000;
-                bool isDeleted = false;
-                string lastError = "";
+        //        // =====================
+        //        // 4. DELETE LOADBALANCER
+        //        // =====================
+        //        int maxRetry = 10;
+        //        int delay = 2000;
+        //        bool isDeleted = false;
+        //        string lastError = "";
 
-                string url = URL + "/" + lbId;
+        //        string url = URL + "/" + lbId;
 
-                for (int i = 0; i < maxRetry; i++)
-                {
-                    var response = await http.DeleteAsync(url, token);
+        //        for (int i = 0; i < maxRetry; i++)
+        //        {
+        //            var response = await http.DeleteAsync(url, token);
 
-                    if (response.StatusCode == HttpStatusCode.Unauthorized)
-                    {
-                        TokenService tokenService = new TokenService();
-                        var tokenResponse = await tokenService.GetTokenAsync(Main._username, Main._password);
+        //            if (response.StatusCode == HttpStatusCode.Unauthorized)
+        //            {
+        //                TokenService tokenService = new TokenService();
+        //                var tokenResponse = await tokenService.GetTokenAsync(Main._username, Main._password);
 
-                        if (tokenResponse.Item1)
-                            token = tokenResponse.Item2;
-                        else
-                            lastError = "Không lấy được token mới";
+        //                if (tokenResponse.Item1)
+        //                    token = tokenResponse.Item2;
+        //                else
+        //                    lastError = "Không lấy được token mới";
 
-                        await Task.Delay(delay);
-                        continue;
-                    }
+        //                await Task.Delay(delay);
+        //                continue;
+        //            }
 
-                    if (response.IsSuccessStatusCode)
-                    {
-                        isDeleted = true;
-                        break;
-                    }
+        //            if (response.IsSuccessStatusCode)
+        //            {
+        //                isDeleted = true;
+        //                break;
+        //            }
 
-                    lastError = await response.Content.ReadAsStringAsync();
+        //            lastError = await response.Content.ReadAsStringAsync();
 
-                    // nếu còn bị lock thì chờ rồi retry
-                    await Task.Delay(delay);
-                }
+        //            // nếu còn bị lock thì chờ rồi retry
+        //            await Task.Delay(delay);
+        //        }
 
-                if (!isDeleted)
-                {
-                    return (false, $"Xóa loadbalancer '{lbId}' thất bại: {lastError}");
-                }
-            }
+        //        if (!isDeleted)
+        //        {
+        //            return (false, $"Xóa loadbalancer '{lbId}' thất bại: {lastError}");
+        //        }
+        //    }
 
-            return (true, null);
-        }
+        //    return (true, null);
+        //}
 
-        private async Task<(bool, string)> WaitForActive(string lbId)
-        {
-            var lbService = new LoadBalancerService();
+        //private async Task<(bool, string, string)> WaitForActive(string token, string username, string password, string lbId)
+        //{
+        //    string currentToken = token;
+        //    var lbService = new LoadBalancerService();
+        //    for (int i = 0; i < 20; i++)
+        //    {
+        //        var res = await lbService.GetLoadBalancerAsync( token,  username,  password, lbId);
+        //        if (res.StatusCode == HttpStatusCode.Unauthorized)
+        //        {
+        //            var tokenRes = await new TokenService().GetTokenAsync(username, password);
+        //            if (tokenRes.Item1) { currentToken = tokenRes.Item2; continue; }
+        //            return (false, "Lỗi xác thực", currentToken);
+        //        }
+        //        if (!res.Item1)
+        //            return res;
 
-            for (int i = 0; i < 20; i++)
-            {
-                var res = await lbService.GetLoadBalancerAsync(Main._token, lbId);
+        //        dynamic data = JsonConvert.DeserializeObject(res.Item2);
+        //        string status = data.loadbalancer.provisioning_status;
 
-                if (!res.Item1)
-                    return res;
+        //        if (status == "ACTIVE")
+        //            return (true, null, );
 
-                dynamic data = JsonConvert.DeserializeObject(res.Item2);
-                string status = data.loadbalancer.provisioning_status;
+        //        if (status == "ERROR")
+        //            return (false, "LB bị ERROR");
 
-                if (status == "ACTIVE")
-                    return (true, null);
+        //        await Task.Delay(3000);
+        //    }
 
-                if (status == "ERROR")
-                    return (false, "LB bị ERROR");
+        //    return (false, "Timeout chờ ACTIVE");
+        //}
+        //public async Task RemoveInstanceFromAllPools(string token, string ip, string subnetId)
+        //{
+        //    try
+        //    {
+        //        PoolMemberService poolMemberService = new PoolMemberService();
+        //        // Bước A: Lấy danh sách tất cả các Pool
+        //        // URL: GET v2/lbaas/pools
+        //        var pools = await poolMemberService.GetAllPools(token);
 
-                await Task.Delay(3000);
-            }
+        //        foreach (var pool in pools)
+        //        {
+        //            // Bước B: Lấy danh sách Member của từng Pool
+        //            // URL: GET v2/lbaas/pools/{pool_id}/members
+        //            var members = await poolMemberService.GetPoolMemberAsync(token, pool.Id);
+        //            if (members.Item1)
+        //            {
+        //                var memberdata = Newtonsoft.Json.JsonConvert.DeserializeObject<PoolMemberResponse>(members.Item2);
 
-            return (false, "Timeout chờ ACTIVE");
-        }
-        public async Task RemoveInstanceFromAllPools(string token, string ip, string subnetId)
-        {
-            try
-            {
-                PoolMemberService poolMemberService = new PoolMemberService();
-                // Bước A: Lấy danh sách tất cả các Pool
-                // URL: GET v2/lbaas/pools
-                var pools = await poolMemberService.GetAllPools(token);
+        //                // Bước C: Tìm member khớp IP và Subnet
+        //                var targetMember = memberdata.members.FirstOrDefault(m => m.address == ip && m.subnet_id == subnetId);
 
-                foreach (var pool in pools)
-                {
-                    // Bước B: Lấy danh sách Member của từng Pool
-                    // URL: GET v2/lbaas/pools/{pool_id}/members
-                    var members = await poolMemberService.GetPoolMemberAsync(token, pool.Id);
-                    if (members.Item1)
-                    {
-                        var memberdata = Newtonsoft.Json.JsonConvert.DeserializeObject<PoolMemberResponse>(members.Item2);
+        //                if (targetMember != null)
+        //                {
+        //                    // Bước D: Xóa Member này khỏi Pool
+        //                    // URL: DELETE v2/lbaas/pools/{pool_id}/members/{member_id}
+        //                    await poolMemberService.RemoveMemberFromPool(token, pool.Id, pool.loadbalancers[0].id, new string[] { targetMember.id });
+        //                }
+        //            }
+        //        }
 
-                        // Bước C: Tìm member khớp IP và Subnet
-                        var targetMember = memberdata.members.FirstOrDefault(m => m.address == ip && m.subnet_id == subnetId);
-
-                        if (targetMember != null)
-                        {
-                            // Bước D: Xóa Member này khỏi Pool
-                            // URL: DELETE v2/lbaas/pools/{pool_id}/members/{member_id}
-                            await poolMemberService.RemoveMemberFromPool(token, pool.Id, pool.loadbalancers[0].id, new string[] { targetMember.id });
-                        }
-                    }
-                }
-
-            }
-            catch (Exception ex)
-            {
-                // Log lỗi hoặc bỏ qua để tiếp tục xóa Instance
-                Debug.WriteLine("Lỗi khi dọn dẹp LB: " + ex.Message);
-            }
-        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // Log lỗi hoặc bỏ qua để tiếp tục xóa Instance
+        //        Debug.WriteLine("Lỗi khi dọn dẹp LB: " + ex.Message);
+        //    }
+        //}
 
 
     }

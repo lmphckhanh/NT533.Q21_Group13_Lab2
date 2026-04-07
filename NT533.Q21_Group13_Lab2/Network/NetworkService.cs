@@ -53,8 +53,31 @@ namespace NT533.Q21_Group13_Lab2.Network
             return (false, "Retry thất bại", currentToken);
         }
 
+        public async Task<(bool success, string content, string newToken)> GetNetworkAsync(string token, string username, string password, string netid)
+        {
+            string url = URL;
+            if (netid != null) url += "/" + netid;
+
+            string currentToken = token;
+            for (int i = 0; i < 3; i++)
+            {
+                var response = await http.GetAsync(url, currentToken);
+                if (response.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    var tokenRes = await new TokenService().GetTokenAsync(username, password);
+                    if (tokenRes.Item1) { currentToken = tokenRes.Item2; continue; }
+                    return (false, "Lỗi xác thực", currentToken);
+                }
+                if (response.IsSuccessStatusCode)
+                    return (true, await response.Content.ReadAsStringAsync(), currentToken);
+
+                return (false, await response.Content.ReadAsStringAsync(), currentToken);
+            }
+            return (false, "Retry thất bại", currentToken);
+        }
+
         // 2. Tạo Network mới (Cập nhật để trả về content chứa ID)
-public async Task<(bool success, string message, string content, string newToken)> PostNetworkAsync(string token, string username, string password, string name, bool adminStateUp)
+        public async Task<(bool success, string message, string content, string newToken)> PostNetworkAsync(string token, string username, string password, string name, bool adminStateUp)
         {
             string currentToken = token;
             var body = new { network = new { name = name, admin_state_up = adminStateUp } };

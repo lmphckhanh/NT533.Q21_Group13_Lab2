@@ -47,10 +47,10 @@
             L_OS.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             L_OS.AutoSize = true;
             L_OS.Font = new Font("Microsoft Sans Serif", 30F);
-            L_OS.Location = new Point(467, 42);
-            L_OS.Margin = new Padding(4, 0, 4, 0);
+            L_OS.Location = new Point(584, 52);
+            L_OS.Margin = new Padding(5, 0, 5, 0);
             L_OS.Name = "L_OS";
-            L_OS.Size = new Size(273, 58);
+            L_OS.Size = new Size(326, 69);
             L_OS.TabIndex = 0;
             L_OS.Text = "OpenStack";
             L_OS.TextAlign = ContentAlignment.MiddleCenter;
@@ -58,32 +58,34 @@
             // TB_Name
             // 
             TB_Name.Font = new Font("Microsoft Sans Serif", 16F);
-            TB_Name.Location = new Point(591, 138);
-            TB_Name.Margin = new Padding(4, 5, 4, 5);
+            TB_Name.Location = new Point(739, 172);
+            TB_Name.Margin = new Padding(5, 6, 5, 6);
             TB_Name.Multiline = true;
             TB_Name.Name = "TB_Name";
-            TB_Name.Size = new Size(399, 45);
+            TB_Name.Size = new Size(498, 55);
             TB_Name.TabIndex = 1;
+            TB_Name.Text = "23520768";
             // 
             // TB_Pass
             // 
             TB_Pass.Font = new Font("Microsoft Sans Serif", 16F);
-            TB_Pass.Location = new Point(591, 260);
-            TB_Pass.Margin = new Padding(4, 5, 4, 5);
+            TB_Pass.Location = new Point(739, 325);
+            TB_Pass.Margin = new Padding(5, 6, 5, 6);
             TB_Pass.Name = "TB_Pass";
             TB_Pass.PasswordChar = '*';
-            TB_Pass.Size = new Size(399, 38);
+            TB_Pass.Size = new Size(498, 44);
             TB_Pass.TabIndex = 2;
+            TB_Pass.Text = "Lekhoi@12102005";
             TB_Pass.UseSystemPasswordChar = true;
             // 
             // L_Name
             // 
             L_Name.AutoSize = true;
             L_Name.Font = new Font("Microsoft Sans Serif", 20F);
-            L_Name.Location = new Point(259, 138);
-            L_Name.Margin = new Padding(4, 0, 4, 0);
+            L_Name.Location = new Point(324, 172);
+            L_Name.Margin = new Padding(5, 0, 5, 0);
             L_Name.Name = "L_Name";
-            L_Name.Size = new Size(174, 39);
+            L_Name.Size = new Size(203, 46);
             L_Name.TabIndex = 3;
             L_Name.Text = "Username";
             // 
@@ -91,43 +93,43 @@
             // 
             L_Pass.AutoSize = true;
             L_Pass.Font = new Font("Microsoft Sans Serif", 20F);
-            L_Pass.Location = new Point(259, 260);
-            L_Pass.Margin = new Padding(4, 0, 4, 0);
+            L_Pass.Location = new Point(324, 325);
+            L_Pass.Margin = new Padding(5, 0, 5, 0);
             L_Pass.Name = "L_Pass";
-            L_Pass.Size = new Size(167, 39);
+            L_Pass.Size = new Size(196, 46);
             L_Pass.TabIndex = 4;
             L_Pass.Text = "Password";
             // 
             // B_Login
             // 
             B_Login.Font = new Font("Microsoft Sans Serif", 16F);
-            B_Login.Location = new Point(539, 34);
-            B_Login.Margin = new Padding(4, 5, 4, 5);
+            B_Login.Location = new Point(674, 42);
+            B_Login.Margin = new Padding(5, 6, 5, 6);
             B_Login.Name = "B_Login";
-            B_Login.Size = new Size(169, 88);
+            B_Login.Size = new Size(211, 110);
             B_Login.TabIndex = 5;
             B_Login.Text = "Login";
             B_Login.UseVisualStyleBackColor = true;
-            B_Login.Click += this.B_Login_Click;
+            B_Login.Click += B_Login_Click;
             // 
             // P_L_OS
             // 
             P_L_OS.Controls.Add(L_OS);
             P_L_OS.Dock = DockStyle.Top;
             P_L_OS.Location = new Point(0, 0);
-            P_L_OS.Margin = new Padding(4, 5, 4, 5);
+            P_L_OS.Margin = new Padding(5, 6, 5, 6);
             P_L_OS.Name = "P_L_OS";
-            P_L_OS.Size = new Size(1259, 154);
+            P_L_OS.Size = new Size(1574, 192);
             P_L_OS.TabIndex = 6;
             // 
             // P_B_Login
             // 
             P_B_Login.Controls.Add(B_Login);
             P_B_Login.Dock = DockStyle.Bottom;
-            P_B_Login.Location = new Point(0, 617);
-            P_B_Login.Margin = new Padding(4, 5, 4, 5);
+            P_B_Login.Location = new Point(0, 772);
+            P_B_Login.Margin = new Padding(5, 6, 5, 6);
             P_B_Login.Name = "P_B_Login";
-            P_B_Login.Size = new Size(1259, 154);
+            P_B_Login.Size = new Size(1574, 192);
             P_B_Login.TabIndex = 7;
             // 
             // P_TB_LB_Login
@@ -137,21 +139,21 @@
             P_TB_LB_Login.Controls.Add(L_Pass);
             P_TB_LB_Login.Controls.Add(L_Name);
             P_TB_LB_Login.Dock = DockStyle.Fill;
-            P_TB_LB_Login.Location = new Point(0, 154);
-            P_TB_LB_Login.Margin = new Padding(4, 5, 4, 5);
+            P_TB_LB_Login.Location = new Point(0, 192);
+            P_TB_LB_Login.Margin = new Padding(5, 6, 5, 6);
             P_TB_LB_Login.Name = "P_TB_LB_Login";
-            P_TB_LB_Login.Size = new Size(1259, 463);
+            P_TB_LB_Login.Size = new Size(1574, 580);
             P_TB_LB_Login.TabIndex = 8;
             // 
             // Login
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1259, 771);
+            ClientSize = new Size(1574, 964);
             Controls.Add(P_TB_LB_Login);
             Controls.Add(P_B_Login);
             Controls.Add(P_L_OS);
-            Margin = new Padding(4, 5, 4, 5);
+            Margin = new Padding(5, 6, 5, 6);
             Name = "Login";
             Text = "Login";
             P_L_OS.ResumeLayout(false);
@@ -160,7 +162,6 @@
             P_TB_LB_Login.ResumeLayout(false);
             P_TB_LB_Login.PerformLayout();
             ResumeLayout(false);
-
         }
 
         #endregion

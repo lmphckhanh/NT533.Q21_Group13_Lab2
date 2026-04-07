@@ -1,10 +1,12 @@
 ﻿using Newtonsoft.Json.Linq;
+using NT533.Q21._1_Lab2;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau1;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau2;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau3;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau4;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau5;
 using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau6;
+using NT533.Q21_Group13_Lab2.BaiTapLab2.Cau8;
 using NT533.Q21_Group13_Lab2.Compute;
 using NT533.Q21_Group13_Lab2.Identify;
 using System;
@@ -131,6 +133,39 @@ namespace NT533.Q21_Group13_Lab2
             {
                 frm.ShowDialog();
             }
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(_token))
+            {
+                MessageBox.Show("Vui lòng nhấn 'Lấy Token' trước khi thực hiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (var frm = new Cau7dashboard(_token, _username, _password))
+            {
+                frm.ShowDialog();
+            }
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(_token))
+            {
+                MessageBox.Show("Vui lòng nhấn 'Lấy Token' trước khi thực hiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (var frm = new Cau8dashboard(_token, _username, _password))
+            {
+                frm.ShowDialog();
+            }
+        }
+
+        private void Main_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

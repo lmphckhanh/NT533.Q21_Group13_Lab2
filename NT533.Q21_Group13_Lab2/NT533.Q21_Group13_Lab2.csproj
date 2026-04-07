@@ -9,6 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="BaiTapLab2\NewFolder1\**" />
+    <EmbeddedResource Remove="BaiTapLab2\NewFolder1\**" />
+    <None Remove="BaiTapLab2\NewFolder1\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
