@@ -54,7 +54,7 @@ namespace NT533.Q21_Group13_Lab2.Network
         }
 
         // 2. Tạo Network mới (Cập nhật để trả về content chứa ID)
-        public async Task<(bool success, string message, string content, string newToken)> PostNetworkAsync(string token, string username, string password, string name, bool adminStateUp)
+public async Task<(bool success, string message, string content, string newToken)> PostNetworkAsync(string token, string username, string password, string name, bool adminStateUp)
         {
             string currentToken = token;
             var body = new { network = new { name = name, admin_state_up = adminStateUp } };
